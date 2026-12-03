@@ -9,14 +9,27 @@
     "instagramLabel": "@evgeniya_luginova"
   },
   "contact": {
-    "url": "https://www.instagram.com/evgeniya_luginova/",
-    "buttonText": "Обсудить проект"
+    "url": "https://wa.me/79248604162",
+    "buttonText": "Написать в WhatsApp",
+    "phone": "+7 924 860-41-62"
   },
   "categories": [
-    {"id": "all", "label": "Все"},
-    {"id": "life", "label": "Для жизни"},
-    {"id": "blog", "label": "Для блога"},
-    {"id": "mood", "label": "Для настроения"}
+    {
+      "id": "all",
+      "label": "Все"
+    },
+    {
+      "id": "life",
+      "label": "Для жизни"
+    },
+    {
+      "id": "blog",
+      "label": "Для блога"
+    },
+    {
+      "id": "mood",
+      "label": "Для настроения"
+    }
   ],
   "analytics": {
     "provider": null,

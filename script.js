@@ -41,25 +41,27 @@ function node(tag, className, content) {
 }
 function renderCards() {
   const visible = apps.filter(app => currentFilter === 'all' || app.categories.includes(currentFilter));
+  grid.classList.toggle('is-filtered', currentFilter !== 'all');
   const fragment = document.createDocumentFragment();
   for (const app of visible) {
-    const card = node('article', `app-card card-${['yellow', 'pink', 'blue', 'green', 'coral'].includes(app.color) ? app.color : 'green'}`);
+    const colors = ['yellow', 'pink', 'blue', 'green', 'coral', 'aqua', 'lilac', 'neutral'];
+    const layout = ['featured', 'standard', 'compact'].includes(app.layout) ? app.layout : 'standard';
+    const card = node('article', `app-card card-${colors.includes(app.color) ? app.color : 'neutral'} card-${layout}`);
     card.dataset.appId = app.id;
     const headingId = `app-${app.id}`;
     card.setAttribute('aria-labelledby', headingId);
-    const labels = node('div', 'card-labels');
-    const category = categoryNames().get(app.categories[0]);
-    labels.append(node('span', '', category || 'Скоро здесь'));
-    labels.append(node('span', app.status === 'coming-soon' ? 'card-status' : 'card-price', app.status === 'coming-soon' ? 'В разработке' : app.price));
     const image = node('img', 'card-illustration');
     image.src = app.illustration;
     image.alt = '';
-    image.width = 320;
-    image.height = 230;
+    image.width = 520;
+    image.height = 520;
+    image.loading = 'lazy';
     image.decoding = 'async';
+    const content = node('div', 'card-content');
     const title = node('h3', 'card-title', app.title);
     title.id = headingId;
-    card.append(labels, image, title, node('p', 'card-description', app.description));
+    content.append(title, node('p', 'card-description', app.summary || app.description));
+    content.append(node('span', app.status === 'coming-soon' ? 'card-status' : 'card-price', app.status === 'coming-soon' ? 'В разработке' : app.price));
     const href = safeUrl(app.url);
     if (app.status === 'published' && href && app.buttonText) {
       const link = node('a', 'card-link', app.buttonText);
@@ -68,8 +70,9 @@ function renderCards() {
       link.rel = 'noopener noreferrer';
       link.setAttribute('aria-label', `${app.buttonText} — ${app.title} (откроется в новой вкладке)`);
       link.addEventListener('click', () => track('open_app', { app_id: app.id }));
-      card.append(link);
-    } else card.append(node('p', 'coming-note', 'Самое интересное — впереди.'));
+      content.append(link);
+    }
+    card.append(image, content);
     fragment.append(card);
   }
   if (!visible.length) fragment.append(node('p', 'empty-message', 'В этой категории пока нет приложений. Загляните в «Все».'));
@@ -98,9 +101,14 @@ function applyConfig() {
   $$('[data-author]').forEach(element => { element.textContent = config.author; });
   $$('[data-instagram]').forEach(link => { link.href = safeUrl(config.social.instagram) || link.href; });
   $$('[data-instagram-label]').forEach(element => { element.textContent = config.social.instagramLabel; });
-  const contact = $('[data-project-contact]');
-  contact.href = safeUrl(config.contact.url) || contact.href;
-  contact.textContent = config.contact.buttonText;
+  $$('[data-project-contact], [data-contact-link]').forEach(contact => {
+    contact.href = safeUrl(config.contact.url) || contact.href;
+    if (contact.matches('[data-project-contact]')) {
+      const label = contact.querySelector('[data-contact-label]');
+      if (label) label.textContent = config.contact.buttonText;
+      else contact.textContent = config.contact.buttonText;
+    }
+  });
   // Сохраняем выразительные переносы слогана, если текст не менялся.
   if (config.tagline !== 'Цифровое. Прикладное. Нескучное.') $('[data-tagline]').textContent = config.tagline;
 }
@@ -183,7 +191,9 @@ window.matchMedia('(min-width: 720px)').addEventListener('change', closeMenu);
 $$('[data-contact]').forEach(link => link.addEventListener('click', () => track('contact_click', { placement: link.dataset.contact })));
 $('#year').textContent = new Date().getFullYear();
 async function loadJSON(file) {
-  const response = await fetch(new URL(file, import.meta.url));
+  const url = new URL(file, import.meta.url);
+  url.searchParams.set('v', '2');
+  const response = await fetch(url);
   if (!response.ok) throw new Error(`Не удалось загрузить ${file}: ${response.status}`);
   return response.json();
 }

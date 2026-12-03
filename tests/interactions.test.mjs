@@ -66,3 +66,22 @@ test('контакт редактируется через конфигурац�
 test('ошибка загрузки каталога: сообщение, повторная попытка, aria-busy сброшен',async()=>{
  const ui=await app({failCatalog:true});assert.equal(ui.document.querySelector('#app-grid').getAttribute('aria-busy'),'false');assert.ok(ui.document.querySelector('#app-grid button'));assert.ok(ui.document.querySelector('#app-grid').textContent.includes('Не удалось'));
 });
+
+test('обе кнопки заказа ведут в WhatsApp пользователя, подпись и иконка сохранены',async()=>{
+ const ui=await app();
+ const targets=ui.document.querySelectorAll('[data-project-contact], [data-contact-link]');
+ assert.equal(targets.length,2);
+ for(const a of targets){assert.equal(a.getAttribute('href'),'https://wa.me/79248604162');assert.equal(a.target,'_blank');assert.ok(a.rel.includes('noopener'));}
+ assert.equal(ui.document.querySelector('[data-contact-label]').textContent,'Написать в WhatsApp');
+ assert.ok(ui.document.querySelector('[data-project-contact] svg'));
+});
+test('короткий текст и раскладка берутся из каталога, фильтрация убирает асимметричное размещение',async()=>{
+ const ui=await app();
+ const card=ui.document.querySelector('[data-app-id="yapping-roulette"]');
+ assert.ok(card.classList.contains('card-featured'));
+ assert.equal(card.querySelector('.card-description').textContent,catalog[0].summary);
+ await ui.click('[data-category="blog"]');
+ assert.ok(ui.document.querySelector('#app-grid').classList.contains('is-filtered'));
+ await ui.click('[data-category="all"]');
+ assert.equal(ui.document.querySelector('#app-grid').classList.contains('is-filtered'),false);
+});
