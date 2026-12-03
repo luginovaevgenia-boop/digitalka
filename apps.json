@@ -1,0 +1,58 @@
+[
+  {
+    "id": "yapping-roulette",
+    "title": "Yapping-рулетка",
+    "description": "Не знаешь, о чём говорить в блоге? Крути рулетку, получай тему и снимай видео!",
+    "categories": ["blog"],
+    "color": "yellow",
+    "illustration": "./assets/illustrations/microphone.svg",
+    "url": "https://luginovaevgenia-boop.github.io/yapping-roulette/",
+    "buttonText": "Крутить рулетку",
+    "price": "Бесплатно",
+    "status": "published",
+    "order": 1,
+    "hidden": false
+  },
+  {
+    "id": "molodets",
+    "title": "Я вообще-то молодец!",
+    "description": "Выдай себе или близкому человеку грамоту за достижения, которые никто не замечает.",
+    "categories": ["mood"],
+    "color": "pink",
+    "illustration": "./assets/illustrations/certificate.svg",
+    "url": "https://luginovaevgenia-boop.github.io/ya-voobsche-to-molodets/",
+    "buttonText": "Получить грамоту",
+    "price": "Бесплатно",
+    "status": "published",
+    "order": 2,
+    "hidden": false
+  },
+  {
+    "id": "advent-calendar",
+    "title": "Дожить до Нового года",
+    "description": "Адвент-календарь с маленькими заданиями, чтобы добавить радости в декабрьские будни.",
+    "categories": ["life", "mood"],
+    "color": "blue",
+    "illustration": "./assets/illustrations/calendar.svg",
+    "url": "https://luginovaevgenia-boop.github.io/advent-calendar/",
+    "buttonText": "Открыть календарь",
+    "price": "Бесплатно",
+    "status": "published",
+    "order": 3,
+    "hidden": false
+  },
+  {
+    "id": "coming-next",
+    "title": "А что дальше?",
+    "description": "Здесь скоро появится что-то новое. Продолжаю экспериментировать!",
+    "categories": [],
+    "color": "green",
+    "illustration": "./assets/illustrations/planet.svg",
+    "url": null,
+    "buttonText": null,
+    "price": null,
+    "status": "coming-soon",
+    "order": 4,
+    "hidden": false
+  }
+]

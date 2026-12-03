@@ -1,0 +1,40 @@
+import { readFile, access } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+const root = path.resolve(import.meta.dirname, '..');
+const read = file => readFile(path.join(root,file),'utf8');
+const apps = JSON.parse(await read('apps.json'));
+const config = JSON.parse(await read('site.config.json'));
+const html = await read('index.html');
+const manifest = JSON.parse(await read('site.webmanifest'));
+assert.equal(new Set(apps.map(app=>app.id)).size,apps.length,'ID приложений должны быть уникальны');
+const categories = new Set(config.categories.map(category=>category.id));
+for(const app of apps) {
+  for(const key of ['id','title','description','categories','color','illustration','url','buttonText','price','status','order','hidden']) assert.ok(key in app,`${app.id}: нет ${key}`);
+  assert.ok(app.categories.every(category=>categories.has(category)),`${app.id}: неизвестная категория`);
+  assert.ok(['published','coming-soon','draft'].includes(app.status));
+  assert.equal(typeof app.hidden,'boolean');
+  assert.equal(typeof app.order,'number');
+  await access(path.join(root,app.illustration));
+  if(app.status==='published') { assert.equal(new URL(app.url).protocol,'https:'); assert.ok(app.buttonText); }
+  else assert.ok(!app.buttonText && !app.url,'Непубликуемые карточки не должны вести на пустую страницу');
+}
+assert.ok(html.includes('<html lang="ru">'));
+assert.ok(!html.includes('�'),'Кириллица должна сохраняться в UTF-8');
+assert.ok(html.includes('width=device-width'));
+assert.ok(html.includes('og:image:width" content="1200"'));
+assert.ok(html.includes('og:image:height" content="630"'));
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
+assert.equal(ids.length,new Set(ids).size,'Дублирующиеся HTML ID');
+for(const [,anchor] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(anchor),`Нет якоря ${anchor}`);
+for(const [,file] of html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)) await access(path.join(root,file));
+const css = await read('styles.css');
+assert.ok(css.includes('prefers-reduced-motion'));
+assert.ok(css.includes(':focus-visible'));
+assert.ok(!/gradient\(/.test(css),'Без градиентов');
+for(const [,file] of css.matchAll(/url\(['"]?(\.\/[^'")]+)['"]?\)/g)) await access(path.join(root,file));
+for(const icon of manifest.icons) await access(path.join(root,icon.src));
+assert.equal(manifest.start_url,'./');
+assert.equal(manifest.scope,'./');
+assert.equal(config.analytics.id,null,'При поставке аналитика выключена');
+console.log(`Проверено: ${apps.length} карточки, ${categories.size} категории, якоря, локальные ресурсы, manifest, SEO, UTF-8 и настройки аналитики.`);

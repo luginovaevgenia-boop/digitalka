@@ -1,0 +1,25 @@
+{
+  "name": "Диджиталка",
+  "author": "Евгения Лугинова",
+  "tagline": "Цифровое. Прикладное. Нескучное.",
+  "description": "Авторские приложения, полезные цифровые инструменты и искусственный интеллект. Цифровое. Прикладное. Нескучное.",
+  "url": "https://luginovaevgenia-boop.github.io/digitalka/",
+  "social": {
+    "instagram": "https://www.instagram.com/evgeniya_luginova/",
+    "instagramLabel": "@evgeniya_luginova"
+  },
+  "contact": {
+    "url": "https://www.instagram.com/evgeniya_luginova/",
+    "buttonText": "Обсудить проект"
+  },
+  "categories": [
+    {"id": "all", "label": "Все"},
+    {"id": "life", "label": "Для жизни"},
+    {"id": "blog", "label": "Для блога"},
+    {"id": "mood", "label": "Для настроения"}
+  ],
+  "analytics": {
+    "provider": null,
+    "id": null
+  }
+}
