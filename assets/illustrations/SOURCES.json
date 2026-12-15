@@ -34,5 +34,20 @@
     "source": "exec-5d2c4379-e84b-491b-80b4-317e8a69e3b0.png",
     "method": "Image generation guided by approved option 5; transparent matte 3D object. Original PNG preserved in generation workspace. Only WebP encoding applied.",
     "reference": "../../.impeccable/reference/approved-option-5.png"
+  },
+  {
+    "file": "soft-computer.webp",
+    "source": "exec-999ae030-10a3-47a2-91d2-0fe05bae609b.png",
+    "method": "Original 3D illustration generated for Digitalka, exported to transparent WebP."
+  },
+  {
+    "file": "kraft-day.webp",
+    "source": "../../business.html",
+    "method": "Original case study screenshot, unchanged."
+  },
+  {
+    "file": "kraft-catalog.webp",
+    "source": "../../business.html",
+    "method": "Original case study screenshot, unchanged."
   }
 ]

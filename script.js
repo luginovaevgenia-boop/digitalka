@@ -60,8 +60,8 @@ function renderCards() {
     const content = node('div', 'card-content');
     const title = node('h3', 'card-title', app.title);
     title.id = headingId;
-    content.append(title, node('p', 'card-description', app.summary || app.description));
     content.append(node('span', app.status === 'coming-soon' ? 'card-status' : 'card-price', app.status === 'coming-soon' ? 'В разработке' : app.price));
+    content.append(title, node('p', 'card-description', app.summary || app.description));
     const href = safeUrl(app.url);
     if (app.status === 'published' && href && app.buttonText) {
       const link = node('a', 'card-link', app.buttonText);
@@ -103,7 +103,9 @@ function applyConfig() {
   $$('[data-instagram-label]').forEach(element => { element.textContent = config.social.instagramLabel; });
   $$('[data-project-contact], [data-contact-link]').forEach(contact => {
     contact.href = safeUrl(config.contact.url) || contact.href;
-    if (contact.matches('[data-project-contact]')) {
+    if (contact.matches('[data-contact-link]')) {
+      contact.setAttribute('aria-label', `Заказать разработку — ${config.contact.buttonText}`);
+    } else {
       const label = contact.querySelector('[data-contact-label]');
       if (label) label.textContent = config.contact.buttonText;
       else contact.textContent = config.contact.buttonText;
@@ -187,7 +189,7 @@ document.addEventListener('keydown', event => {
 document.addEventListener('click', event => {
   if (!event.target.closest('.header') && menu.getAttribute('aria-expanded') === 'true') closeMenu();
 });
-window.matchMedia('(min-width: 720px)').addEventListener('change', closeMenu);
+window.matchMedia('(min-width: 860px)').addEventListener('change', closeMenu);
 $$('[data-contact]').forEach(link => link.addEventListener('click', () => track('contact_click', { placement: link.dataset.contact })));
 $('#year').textContent = new Date().getFullYear();
 async function loadJSON(file) {

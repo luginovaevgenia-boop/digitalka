@@ -26,38 +26,57 @@
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="./site.webmanifest">
   <link rel="preload" href="./assets/fonts/GolosText.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=2">
-  <script src="./script.js?v=2" type="module"></script>
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <script src="./script.js?v=3" type="module"></script>
 </head>
-<body>
+<body class="home" id="top">
   <a class="skip-link" href="#apps">Перейти к приложениям</a>
   <header class="header container">
     <a class="brand" href="#top" aria-label="Диджиталка — на главную"><img src="./assets/icons/brand-mark.svg" width="34" height="34" alt=""><span class="brand-name">Диджиталка</span></a>
     <p class="signature">by <span data-author>Евгения Лугинова</span></p>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span>Меню</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-    <nav id="main-nav" class="nav" aria-label="Основная навигация"><a href="#apps">Приложения</a><a href="./business.html">Для бизнеса</a><a href="#about">Об авторе</a><a data-contact-link data-contact="header" href="https://wa.me/79248604162" target="_blank" rel="noopener noreferrer">Заказать разработку</a></nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="sr-only">Меню</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    <nav id="main-nav" class="nav" aria-label="Основная навигация">
+      <a href="#apps">Приложения</a><a href="./business.html">Для бизнеса</a><a href="#about">Об авторе</a>
+    </nav>
+    <a class="header-contact" aria-label="Заказать разработку — Написать в WhatsApp" data-contact-link data-contact="header" href="https://wa.me/79248604162" target="_blank" rel="noopener noreferrer"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.1 3.9A11.3 11.3 0 0 0 2.4 17.5L1 23l5.6-1.5a11.3 11.3 0 0 0 13.5-17.6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.2 6.7c-.3-.6-.6-.6-.8-.6h-.6c-.2 0-.5.1-.7.4-.7.8-1 1.7-.7 2.8.4 1.9 1.9 3.9 3.8 5.4 1.8 1.4 4.1 2.2 5.2 1.9 1-.2 1.9-1.2 1.9-1.9 0-.3-.1-.4-.4-.5l-2.2-1c-.3-.1-.4-.1-.6.2l-.9 1c-.1.2-.3.2-.6.1-1.7-.8-3.1-2-3.9-3.6-.2-.3 0-.4.1-.6l.6-.7c.2-.2.3-.4.1-.7l-.9-2.2Z" fill="currentColor"/></svg><span>Заказать разработку</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </header>
-  <main id="top">
+  <main>
     <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero-copy"><div class="hero-shapes" aria-hidden="true"><i></i><i></i><i></i></div><div class="hero-content"><h1 id="hero-title" data-tagline>Цифровое.<br>Прикладное.<br>Нескучное.</h1><p>Создаю приложения, которые помогают, вдохновляют и упрощают жизнь.</p><a class="button button-orange hero-button" href="#apps">Выбрать приложение</a></div></div>
-      <div class="hero-art" aria-hidden="true"><div class="hero-tile tile-aqua"><img src="./assets/illustrations/soft-browser-cursor.webp" alt="" width="620" height="440" fetchpriority="high"></div><div class="hero-tile tile-lilac"><img src="./assets/illustrations/soft-folders-toggle.webp" alt="" width="620" height="440"></div></div>
+      <div class="hero-copy">
+        <h1 id="hero-title" data-tagline>Цифровое.<br>Прикладное.<br><span>Нескучное.</span></h1>
+        <p>Создаю приложения, которые помогают, вдохновляют и упрощают жизнь.</p>
+        <a class="button button-orange hero-button" href="#apps">Выбрать приложение<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <img class="hero-art" src="./assets/illustrations/soft-computer.webp" alt="" width="1260" height="840" fetchpriority="high">
     </section>
     <section id="apps" class="catalog container" aria-labelledby="catalog-title">
-      <h2 id="catalog-title">Выбирай, что тебе сегодня нужно</h2>
-      <div class="filters" role="group" aria-label="Категории приложений" id="filters" hidden></div>
+      <div class="catalog-head">
+        <h2 id="catalog-title">Выбирай, что тебе сегодня нужно</h2>
+        <div class="filters" role="group" aria-label="Категории приложений" id="filters" hidden></div>
+      </div>
       <p class="sr-only" role="status" id="filter-status"></p>
       <div id="app-grid" class="app-grid" aria-busy="true"><p class="load-status">Собираем приложения…</p></div>
       <noscript><div class="no-script"><p>Для фильтрации включите JavaScript. Приложения доступны по ссылкам:</p><ul><li><a href="https://luginovaevgenia-boop.github.io/yapping-roulette/">Yapping-рулетка</a></li><li><a href="https://luginovaevgenia-boop.github.io/ya-voobsche-to-molodets/">Я вообще-то молодец!</a></li><li><a href="https://luginovaevgenia-boop.github.io/advent-calendar/">Дожить до Нового года</a></li></ul></div><style>.load-status{display:none}</style></noscript>
     </section>
     <section id="about" class="about container" aria-labelledby="about-title">
       <h2 id="about-title">Привет!<br>Я Евгения.</h2>
-      <div class="about-copy"><p>Превращаю идеи в работающие цифровые продукты. Создаю веб-приложения, автоматизирую бизнес-процессы и экспериментирую с искусственным интеллектом.</p><a class="text-link" data-instagram data-contact="about" href="https://www.instagram.com/evgeniya_luginova/" target="_blank" rel="noopener noreferrer">Мой Instagram</a></div>
+      <div class="about-copy"><p>Превращаю идеи в работающие цифровые продукты. Создаю веб-приложения, автоматизирую бизнес-процессы и экспериментирую с искусственным интеллектом.</p><a class="text-link" data-instagram data-contact="about" href="https://www.instagram.com/evgeniya_luginova/" target="_blank" rel="noopener noreferrer">Мой Instagram<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       <div class="author-art"><img src="./assets/illustrations/soft-code-braces.webp" alt="" width="300" height="300" loading="lazy"></div>
     </section>
-    <section class="container" aria-labelledby="biz-preview-title" style="margin-bottom:20px"><div style="background:var(--aqua-light);border-radius:var(--radius);padding:clamp(24px,4vw,48px)"><h2 id="biz-preview-title">Ваш бизнес — в собственном веб-приложении</h2><p style="max-width:65ch">Расписание, записи клиентов, каталоги, контроль оплат и отчёты для владельца. Посмотрите, как это устроено на примере реального проекта КРАФТ, и какие функции можно создать для вашей компании.</p><a class="button button-orange" href="./business.html">Посмотреть возможности и кейс</a></div></section>
+    <section class="business-preview container" aria-labelledby="biz-preview-title">
+      <div class="preview-copy">
+        <h2 id="biz-preview-title">Ваш бизнес — в собственном веб-приложении</h2>
+        <p>Расписание, записи клиентов, каталоги, контроль оплат и отчёты для владельца. Посмотрите, как это устроено на примере реального проекта КРАФТ, и какие функции можно создать для вашей компании.</p>
+        <a class="button button-ink" href="./business.html">Посмотреть кейс КРАФТ<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="case-art" aria-hidden="true">
+        <img src="./assets/illustrations/kraft-day.webp" alt="" width="740" height="778" loading="lazy">
+        <img src="./assets/illustrations/kraft-catalog.webp" alt="" width="740" height="1007" loading="lazy">
+      </div>
+    </section>
     <section id="work" class="work container" aria-labelledby="work-title"><h2 id="work-title">А могу сделать<br>и для вас.</h2><p>Веб-приложения, ИИ-ассистенты<br>и автоматизация бизнеса.</p><a class="button button-orange whatsapp-button" data-project-contact data-contact="work" href="https://wa.me/79248604162" target="_blank" rel="noopener noreferrer"><span data-contact-label>Написать в WhatsApp</span><svg width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.1 3.9A11.3 11.3 0 0 0 2.4 17.5L1 23l5.6-1.5a11.3 11.3 0 0 0 13.5-17.6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.2 6.7c-.3-.6-.6-.6-.8-.6h-.6c-.2 0-.5.1-.7.4-.7.8-1 1.7-.7 2.8.4 1.9 1.9 3.9 3.8 5.4 1.8 1.4 4.1 2.2 5.2 1.9 1-.2 1.9-1.2 1.9-1.9 0-.3-.1-.4-.4-.5l-2.2-1c-.3-.1-.4-.1-.6.2l-.9 1c-.1.2-.3.2-.6.1-1.7-.8-3.1-2-3.9-3.6-.2-.3 0-.4.1-.6l.6-.7c.2-.2.3-.4.1-.7l-.9-2.2Z" fill="currentColor"/></svg></a></section>
   </main>
-  <footer class="footer container"><div class="footer-brand"><a class="brand" href="#top"><img src="./assets/icons/brand-mark.svg" width="26" height="26" alt=""><span class="brand-name">Диджиталка</span></a><p class="signature">by <span data-author>Евгения Лугинова</span></p></div><p class="footer-motto">Сделано из любопытства. С помощью технологий.</p><span class="copyright">© <span id="year">2026</span></span><div class="footer-links"><a data-instagram data-contact="footer" href="https://www.instagram.com/evgeniya_luginova/" target="_blank" rel="noopener noreferrer"><span data-instagram-label>@evgeniya_luginova</span></a><button type="button" data-share>Поделиться сайтом</button></div></footer>
+  <footer class="footer container"><div class="footer-brand"><a class="brand" href="#top"><img src="./assets/icons/brand-mark.svg" width="26" height="26" alt=""><span class="brand-name">Диджиталка</span></a><p class="signature">by <span data-author>Евгения Лугинова</span></p></div><p class="footer-motto">Сделано из любопытства. С помощью технологий.</p><span class="copyright">© <span id="year">2026</span></span><div class="footer-links"><a data-instagram data-contact="footer" href="https://www.instagram.com/evgeniya_luginova/" target="_blank" rel="noopener noreferrer"><span data-instagram-label>@evgeniya_luginova</span></a><button type="button" data-share>Поделиться сайтом<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M4 13v8h16v-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></footer>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <section id="share-fallback" class="share-fallback" aria-labelledby="share-fallback-title" hidden><h2 id="share-fallback-title">Ссылка на Диджиталку</h2><p>Не удалось скопировать автоматически. Выделите ссылку и скопируйте её вручную.</p><label for="share-url">Адрес сайта</label><input id="share-url" type="url" readonly><button class="button button-orange" type="button" id="close-share">Готово</button></section>
 </body>
